@@ -1,0 +1,107 @@
+export interface Base {
+  id: string
+  user_id?: string
+  created_at?: string
+  updated_at?: string
+  deleted?: boolean
+  /** local only: 1 = must be pushed to the server */
+  _dirty?: 0 | 1
+}
+
+export interface Profile extends Base {
+  display_name?: string | null
+  locale?: 'ar' | 'en'
+  theme?: 'light' | 'dark' | 'system'
+  timezone?: string
+  currency?: string
+  city?: string
+  lat?: number
+  lng?: number
+  prayer_offsets?: Record<string, number>
+}
+
+export type HabitKind = 'check' | 'count' | 'duration'
+export type Frequency = 'daily' | 'weekdays' | 'weekly'
+
+export interface Habit extends Base {
+  name: string
+  description?: string | null
+  category: string
+  icon?: string | null
+  color?: string | null
+  kind: HabitKind
+  target: number
+  unit?: string | null
+  frequency: Frequency
+  days: number[]
+  weekly_target: number
+  reminder_time?: string | null
+  difficulty: number
+  start_date: string
+  active: boolean
+  sort: number
+}
+
+export interface HabitLog extends Base {
+  habit_id: string
+  date: string
+  value: number
+  done: boolean
+  note?: string | null
+}
+
+export interface Task extends Base {
+  title: string
+  notes?: string | null
+  date?: string | null
+  time?: string | null
+  duration_min?: number | null
+  priority: 1 | 2 | 3
+  category?: string | null
+  goal_id?: string | null
+  done: boolean
+  done_at?: string | null
+  postponed: number
+  sort: number
+}
+
+export type Horizon = 'year' | 'quarter' | 'month' | 'week' | 'project'
+export interface Goal extends Base {
+  title: string
+  description?: string | null
+  category: string
+  horizon: Horizon
+  start_date: string
+  target_date?: string | null
+  priority: number
+  status: 'active' | 'paused' | 'done' | 'dropped'
+  progress_mode: 'auto' | 'manual'
+  progress: number
+  habit_ids: string[]
+  notes?: string | null
+  sort: number
+}
+
+export interface Milestone extends Base {
+  goal_id: string
+  title: string
+  done: boolean
+  due_date?: string | null
+  sort: number
+}
+
+export interface Capture extends Base {
+  text: string
+  kind: 'note' | 'idea' | 'task'
+  processed: boolean
+}
+
+export interface Day extends Base {
+  intention?: string | null
+  mood?: number | null
+  energy?: number | null
+  wins?: string | null
+  gratitude?: string | null
+  lesson?: string | null
+  reviewed?: boolean
+}

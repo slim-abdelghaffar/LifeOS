@@ -1,0 +1,64 @@
+import { db } from './db'
+import { todayISO } from './dates'
+import { save, uid } from './store'
+import type { Habit } from './types'
+
+type H = Partial<Habit> & Pick<Habit, 'name' | 'category' | 'icon'>
+
+/** Starter habits from the original brief. Everything is editable or deletable. */
+const STARTER: H[] = [
+  { name: 'صلاة الفجر', category: 'deen', icon: '🌅' },
+  { name: 'صلاة الظهر', category: 'deen', icon: '☀️' },
+  { name: 'صلاة العصر', category: 'deen', icon: '🌤️' },
+  { name: 'صلاة المغرب', category: 'deen', icon: '🌇' },
+  { name: 'صلاة العشاء', category: 'deen', icon: '🌙' },
+  { name: 'أذكار الصباح', category: 'deen', icon: '📿', reminder_time: '06:30' },
+  { name: 'أذكار المساء', category: 'deen', icon: '📿', reminder_time: '17:30' },
+  { name: 'قراءة القرآن', category: 'deen', icon: '📖', kind: 'count', target: 2, unit: 'صفحات' },
+  { name: 'الاستيقاظ على الساعة 6', category: 'discipline', icon: '⏰', reminder_time: '06:00' },
+  { name: 'شرب الماء', category: 'health', icon: '💧', kind: 'count', target: 8, unit: 'أكواب' },
+  { name: 'المشي', category: 'fitness', icon: '🚶', kind: 'duration', target: 30, unit: 'دقيقة' },
+  { name: 'الرياضة', category: 'fitness', icon: '🏋️', frequency: 'weekly', weekly_target: 3 },
+  { name: 'قراءة 10 صفحات', category: 'learning', icon: '📚', kind: 'count', target: 10, unit: 'صفحات' },
+  { name: 'دراسة الإنجليزية', category: 'learning', icon: '🇬🇧', kind: 'duration', target: 20, unit: 'دقيقة' },
+  { name: 'روتين العناية بالبشرة', category: 'appearance', icon: '🧴' },
+  { name: 'النوم قبل الساعة 11', category: 'discipline', icon: '🛌', reminder_time: '22:30' },
+]
+
+export async function ensureStarterData() {
+  if (await db.profile.get('me')) return
+  await save('profile', {
+    id: 'me',
+    display_name: 'IMRA',
+    locale: 'ar',
+    theme: 'light',
+    timezone: 'Africa/Tunis',
+    currency: 'TND',
+    city: 'Ezzahra',
+    lat: 36.7436,
+    lng: 10.3083,
+    prayer_offsets: {},
+  })
+  if ((await db.habits.count()) > 0) return
+  const start = todayISO()
+  let sort = 0
+  for (const h of STARTER) {
+    await save<Habit>('habits', {
+      id: uid(),
+      description: null,
+      color: null,
+      kind: 'check',
+      target: 1,
+      unit: null,
+      frequency: 'daily',
+      days: [],
+      weekly_target: 3,
+      reminder_time: null,
+      difficulty: 2,
+      start_date: start,
+      active: true,
+      sort: sort++,
+      ...h,
+    })
+  }
+}

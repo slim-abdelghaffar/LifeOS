@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f3efe6;
+  --card: #fffdf9;
+  --soft: #f0ebe1;
+  --line: #e7e0d3;
+  --ink: #1c1b19;
+  --ink2: #4a4740;
+  --mute: #8f897d;
+  --accent: #d98a3d;
+  --ok: #4f8a5f;
+  --ok-soft: #e4efe5;
+  --danger: #b4533c;
+  --shadow: 0 1px 2px rgb(60 50 30 / 0.04), 0 4px 16px rgb(60 50 30 / 0.04);
+}
+.dark {
+  --bg: #121210;
+  --card: #1b1a17;
+  --soft: #24221e;
+  --line: #2e2c27;
+  --ink: #f1ede4;
+  --ink2: #c9c3b6;
+  --mute: #8a8478;
+  --accent: #e09a52;
+  --ok: #6fae7f;
+  --ok-soft: #22322a;
+  --danger: #d9785f;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+}
+
+@theme {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-mute: var(--mute);
+  --color-accent: var(--accent);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-danger: var(--danger);
+  --font-sans: 'Inter Variable', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: var(--shadow);
+  --animate-in: fade-up 0.25s ease-out;
+  --animate-sheet: sheet-up 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sheet-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+:lang(ar) body, [lang='ar'] body { font-family: 'IBM Plex Sans Arabic', 'Inter Variable', system-ui, sans-serif; }
+
+input, textarea, select, button { font: inherit; color: inherit; }
+input[type='date'], input[type='time'] { min-height: 2.75rem; }
+::selection { background: color-mix(in oklab, var(--accent) 30%, transparent); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+.tabular { font-variant-numeric: tabular-nums; }
+
+@layer components {
+  .field {
+    @apply w-full rounded-xl border border-line bg-soft/60 px-3.5 py-2.5 text-[15px] outline-none transition
+           placeholder:text-mute focus:border-ink2/40 focus:bg-card;
+  }
+  .label { @apply mb-1.5 block text-xs font-medium text-mute; }
+}
