@@ -126,6 +126,8 @@ export function TaskSheet({ task, onClose }: { task: Task | null; onClose: () =>
       title: f.title.trim(), notes: f.notes || null, date: f.date || null, time: f.time || null,
       duration_min: f.duration_min || null, priority: f.priority, goal_id: f.goal_id || null,
       ...(timeChanged ? { sort: timeSort(f.time) } : {}),
+      // only sent when changed, so older databases without the column keep syncing
+      ...((f.remind_min ?? null) !== (task?.remind_min ?? null) ? { remind_min: f.remind_min ?? null } : {}),
     })
     onClose()
   }
@@ -170,6 +172,22 @@ export function TaskSheet({ task, onClose }: { task: Task | null; onClose: () =>
             <input type="time" className="field" value={f.time ?? ''} onChange={(e) => set({ time: e.target.value || null })} />
           </Field>
         </div>
+        {f.time ? (
+          <Field label={`🔔 ${t('reminder')}`}>
+            <select
+              className="field"
+              value={f.remind_min === null || f.remind_min === undefined ? '' : String(f.remind_min)}
+              onChange={(e) => set({ remind_min: e.target.value === '' ? null : Number(e.target.value) })}
+            >
+              <option value="">{t('remindDefault')}</option>
+              <option value="0">{t('remindAtTime')}</option>
+              {[5, 10, 15, 30, 60, 120].map((m) => <option key={m} value={m}>{m} {t('minBefore')}</option>)}
+              <option value="-1">{t('remindNone')}</option>
+            </select>
+          </Field>
+        ) : (
+          <p className="-mt-2 text-xs text-mute">🔔 {t('needsTime')}</p>
+        )}
         <Field label={t('priority')}>
           <Segmented
             value={String(f.priority) as '1' | '2' | '3'}

@@ -18,6 +18,8 @@ export interface Profile extends Base {
   lat?: number
   lng?: number
   prayer_offsets?: Record<string, number>
+  /** Reminder settings, read by the send-reminders function (see lib/notify.ts) */
+  notif?: Record<string, unknown> | null
 }
 
 export type HabitKind = 'check' | 'count' | 'duration'
@@ -63,6 +65,8 @@ export interface Task extends Base {
   done_at?: string | null
   postponed: number
   sort: number
+  /** minutes before `time`; null = default from settings, -1 = no reminder */
+  remind_min?: number | null
 }
 
 export type Horizon = 'year' | 'quarter' | 'month' | 'week' | 'project'

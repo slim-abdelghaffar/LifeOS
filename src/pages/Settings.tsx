@@ -1,6 +1,7 @@
 import { Download, LogOut, RefreshCw, ShieldCheck } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { applyTheme } from '@/components/Layout'
+import Notifications from '@/components/Notifications'
 import { Badge, Button, Card, CardHeader, Field, PageTitle, Segmented } from '@/components/ui'
 import { useAuth } from '@/lib/auth'
 import { db, SYNCED_TABLES } from '@/lib/db'
@@ -119,6 +120,8 @@ export default function Settings() {
             ))}
           </div>
         </Card>
+
+        <Notifications />
 
         <TwoFactor />
 

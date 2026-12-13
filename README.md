@@ -42,6 +42,25 @@ supabase/migrations/  schéma SQL
 3. **Environment Variables** : `VITE_SUPABASE_URL` et `VITE_SUPABASE_PUBLISHABLE_KEY`.
 4. Deploy. Sur Android : ouvre l'URL dans Chrome → menu → **Installer l'application**.
 
+## Rappels (notifications push)
+
+Les rappels sont envoyés par le serveur (Supabase), donc ils arrivent même quand l'application et le PC sont fermés.
+Chaque minute, `pg_cron` appelle la fonction `send-reminders`, qui calcule ce qui est dû
+(prières, tâches avec heure, habitudes avec heure de rappel, eau, résumé du matin, revue du soir)
+et l'envoie en Web Push. La table `reminder_log` empêche les doublons.
+
+Mise en place (une seule fois) :
+1. SQL Editor → exécuter `supabase/migrations/0005_reminders.sql`.
+2. Edge Functions → *Deploy a new function* → *Via Editor* → nom `send-reminders`,
+   coller `supabase/functions/send-reminders/index.ts`, puis dans les détails de la fonction **désactiver « Verify JWT »**
+   (la fonction vérifie elle-même le secret du cron et la session pour le test).
+3. Edge Functions → *Secrets* : ajouter `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `CRON_SECRET`
+   (valeurs générées localement, jamais dans le dépôt).
+4. SQL Editor → créer le secret Vault `lifeos_cron_secret` et la tâche `cron.schedule('lifeos-reminders', '* * * * *', …)`.
+5. Sur le téléphone (Chrome, application installée) : Réglages → Rappels → *Activer sur cet appareil* → *Envoyer un test*.
+
+La clé VAPID **publique** est dans `src/lib/notify.ts` (normal). Si les clés sont régénérées, mettre à jour les deux côtés.
+
 ## Règles de sécurité
 
 - Aucune clé secrète dans le code ni dans `.env.local` : la clé *publishable* seulement.
