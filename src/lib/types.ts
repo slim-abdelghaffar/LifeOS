@@ -104,4 +104,6 @@ export interface Day extends Base {
   gratitude?: string | null
   lesson?: string | null
   reviewed?: boolean
+  /** adhkar progress for the day: item id -> repetitions done */
+  adhkar?: Record<string, number>
 }

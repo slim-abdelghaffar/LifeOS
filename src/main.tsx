@@ -4,6 +4,8 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Layout, { applyTheme } from './components/Layout'
 import { AuthProvider, useAuth } from './lib/auth'
 import { I18nProvider } from './lib/i18n'
+import Calendar from './pages/Calendar'
+import Deen from './pages/Deen'
 import Goals from './pages/Goals'
 import Habits from './pages/Habits'
 import Login from './pages/Login'
@@ -28,6 +30,8 @@ function Gate() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Today />} />
+        <Route path="calendar" element={<Calendar />} />
+        <Route path="deen" element={<Deen />} />
         <Route path="habits" element={<Habits />} />
         <Route path="tasks" element={<Tasks />} />
         <Route path="goals" element={<Goals />} />

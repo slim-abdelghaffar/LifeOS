@@ -28,7 +28,7 @@ export function TaskRow({ task, onOpen, showDate, dragHandle }: {
       <div className="min-w-0 flex-1">
         <div className={cx('flex items-center gap-1.5 text-[14.5px] leading-snug', task.done && 'text-mute line-through decoration-mute/50')}>
           <span className={cx('h-1.5 w-1.5 shrink-0 rounded-full', PRIO_DOT[task.priority])} />
-          <span className="truncate">{task.title}</span>
+          <span className="truncate" dir="auto">{task.title}</span>
         </div>
         {(task.notes || showDate || overdue) && (
           <div className="mt-0.5 flex items-center gap-2 truncate text-[11.5px] text-mute">

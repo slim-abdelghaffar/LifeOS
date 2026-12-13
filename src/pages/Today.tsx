@@ -162,7 +162,7 @@ export default function Today() {
         <StatCard title={t('overall')} value={overall} sub={`${hs.done + tasksDone} ${t('of')} ${totalItems}`} />
         <StatCard title={t('habits')} value={hs.total ? hs.done / hs.total : 0} sub={`${hs.done} ${t('of')} ${hs.total}`} onClick={() => nav('/habits')} />
         <StatCard title={t('tasks')} value={dayTasks.length ? tasksDone / dayTasks.length : 0} sub={`${tasksDone} ${t('of')} ${dayTasks.length}`} onClick={() => nav('/tasks')} />
-        <StatCard title={t('deen')} value={deenHabits.length ? deenDone / deenHabits.length : 0} sub={`${deenDone} ${t('of')} ${deenHabits.length}`} color="var(--ok)" />
+        <StatCard title={t('deen')} value={deenHabits.length ? deenDone / deenHabits.length : 0} sub={`${deenDone} ${t('of')} ${deenHabits.length}`} color="var(--ok)" onClick={() => nav('/deen')} />
       </section>
 
       {/* Main grid */}

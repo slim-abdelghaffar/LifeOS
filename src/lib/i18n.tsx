@@ -4,6 +4,7 @@ export type Lang = 'ar' | 'en'
 
 const en = {
   appName: 'LIFE OS',
+  calendar: 'Calendar', thisMonth: 'This month', prayers: 'Prayers',
   today: 'Today', habits: 'Habits', tasks: 'Tasks', goals: 'Goals', settings: 'Settings', more: 'More',
   goodMorning: 'Good morning', goodAfternoon: 'Good afternoon', goodEvening: 'Good evening',
   intention: "Today's intention", intentionPh: 'One sentence for the day…',
@@ -62,6 +63,7 @@ export type Key = keyof typeof en
 
 const ar: Record<Key, string> = {
   appName: 'LIFE OS',
+  calendar: 'التقويم', thisMonth: 'هذا الشهر', prayers: 'الصلوات',
   today: 'اليوم', habits: 'العادات', tasks: 'المهام', goals: 'الأهداف', settings: 'الإعدادات', more: 'المزيد',
   goodMorning: 'صباح الخير', goodAfternoon: 'مساء النور', goodEvening: 'مساء الخير',
   intention: 'نية اليوم', intentionPh: 'جملة واحدة ليومك…',

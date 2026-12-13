@@ -51,10 +51,16 @@ export async function syncNow(): Promise<void> {
     }
     setStatus({ state: 'syncing', last: status.last })
     try {
+      const errors: string[] = []
       for (const t of SYNCED_TABLES) {
-        await push(t)
-        await pull(t)
+        try {
+          await push(t)
+          await pull(t)
+        } catch (e) {
+          errors.push(e instanceof Error ? e.message : String(e))
+        }
       }
+      if (errors.length) throw new Error(errors.join(' | '))
       setStatus({ state: 'idle', last: new Date().toISOString() })
     } catch (e) {
       setStatus({ state: 'error', last: status.last, error: e instanceof Error ? e.message : String(e) })

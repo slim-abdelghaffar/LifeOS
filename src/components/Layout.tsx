@@ -1,18 +1,28 @@
-import { CalendarCheck, CheckSquare, Cloud, CloudOff, Moon, Plus, Repeat, Settings, Sun, Target } from 'lucide-react'
+import { CalendarCheck, CalendarDays, CheckSquare, Cloud, CloudOff, LayoutGrid, Moon, MoonStar, Plus, Repeat, Settings, Sun, Target } from 'lucide-react'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useProfile, useSyncStatus } from '@/lib/hooks'
 import { useI18n, type Key } from '@/lib/i18n'
 import { patch } from '@/lib/store'
 import QuickAdd from './QuickAdd'
-import { cx } from './ui'
+import { cx, Sheet } from './ui'
 
-const NAV: { to: string; lk: Key; icon: typeof Sun }[] = [
+type NavItem = { to: string; lk: Key; icon: typeof Sun }
+/** Desktop top bar, in order. */
+const NAV: NavItem[] = [
   { to: '/', lk: 'today', icon: CalendarCheck },
+  { to: '/calendar', lk: 'calendar', icon: CalendarDays },
   { to: '/tasks', lk: 'tasks', icon: CheckSquare },
   { to: '/habits', lk: 'habits', icon: Repeat },
+  { to: '/deen', lk: 'deen', icon: MoonStar },
   { to: '/goals', lk: 'goals', icon: Target },
+  { to: '/settings', lk: 'settings', icon: Settings },
 ]
+/** Phone bottom bar: two tabs, the + button, one tab, then "More". */
+const MOBILE_LEFT = ['/', '/calendar']
+const MOBILE_RIGHT = ['/habits']
+const byPath = (p: string) => NAV.find((n) => n.to === p)!
+const MORE = NAV.filter((n) => !MOBILE_LEFT.includes(n.to) && !MOBILE_RIGHT.includes(n.to))
 
 const QuickCtx = createContext<(kind?: 'task' | 'note') => void>(() => {})
 export const useQuickAdd = () => useContext(QuickCtx)
@@ -29,7 +39,10 @@ export default function Layout() {
   const profile = useProfile()
   const sync = useSyncStatus()
   const [quick, setQuick] = useState<null | 'task' | 'note'>(null)
+  const [more, setMore] = useState(false)
   const loc = useLocation()
+  const navigate = useNavigate()
+  const inMore = MORE.some((n) => n.to === loc.pathname)
 
   // Profile drives language and theme (synced between phone and PC).
   useEffect(() => {
@@ -80,7 +93,7 @@ export default function Layout() {
             <span className="text-[13px] font-semibold tracking-[0.18em] md:hidden">LIFE OS</span>
 
             <nav className="mx-auto hidden items-center gap-1 rounded-full border border-line bg-card p-1 md:flex">
-              {[...NAV, { to: '/settings', lk: 'settings' as Key, icon: Settings }].map((n) => (
+              {NAV.map((n) => (
                 <NavLink
                   key={n.to}
                   to={n.to}
@@ -135,7 +148,7 @@ export default function Layout() {
         {/* Mobile bottom navigation */}
         <nav className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card/95 backdrop-blur-md md:hidden">
           <div className="mx-auto grid h-16 max-w-md grid-cols-5 items-center px-2">
-            {NAV.slice(0, 2).map((n) => <Tab key={n.to} {...n} label={t(n.lk)} />)}
+            {MOBILE_LEFT.map((p) => <Tab key={p} {...byPath(p)} label={t(byPath(p).lk)} />)}
             <div className="flex justify-center">
               <button
                 onClick={() => setQuick('task')}
@@ -145,9 +158,39 @@ export default function Layout() {
                 <Plus size={24} />
               </button>
             </div>
-            {NAV.slice(2).map((n) => <Tab key={n.to} {...n} label={t(n.lk)} />)}
+            {MOBILE_RIGHT.map((p) => <Tab key={p} {...byPath(p)} label={t(byPath(p).lk)} />)}
+            <button
+              onClick={() => setMore(true)}
+              className={cx('flex flex-col items-center gap-0.5 text-[10.5px] font-medium', inMore ? 'text-ink' : 'text-mute')}
+            >
+              <span className={cx('flex h-8 w-12 items-center justify-center rounded-full', inMore && 'bg-soft')}>
+                <LayoutGrid size={20} strokeWidth={inMore ? 2.2 : 1.8} />
+              </span>
+              {t('more')}
+            </button>
           </div>
         </nav>
+
+        <Sheet open={more} onClose={() => setMore(false)} title={t('more')}>
+          <div className="grid grid-cols-2 gap-2.5 pb-3">
+            {MORE.map((n) => (
+              <button
+                key={n.to}
+                onClick={() => {
+                  setMore(false)
+                  navigate(n.to)
+                }}
+                className={cx(
+                  'flex items-center gap-3 rounded-2xl border p-4 text-start transition active:scale-[0.98]',
+                  loc.pathname === n.to ? 'border-ink bg-ink text-bg' : 'border-line bg-soft/50',
+                )}
+              >
+                <n.icon size={20} />
+                <span className="text-[15px] font-medium">{t(n.lk)}</span>
+              </button>
+            ))}
+          </div>
+        </Sheet>
 
         <QuickAdd open={quick !== null} initialKind={quick ?? 'task'} onClose={() => setQuick(null)} />
       </div>
