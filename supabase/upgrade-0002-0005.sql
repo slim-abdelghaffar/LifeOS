@@ -113,7 +113,7 @@ create extension if not exists pg_cron;
 create extension if not exists pg_net;
 
 -- ===================== Vérification =====================
--- Doit afficher 12 tables, chacune avec "DELETE, INSERT, SELECT, UPDATE".
+-- Doit afficher 12 tables avec "DELETE, INSERT, SELECT, UPDATE" (sauf reminder_log : "SELECT" seulement, normal).
 select table_name, string_agg(privilege_type, ', ' order by privilege_type) as droits
 from information_schema.role_table_grants
 where grantee = 'authenticated' and table_schema = 'public'
