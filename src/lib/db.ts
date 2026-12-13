@@ -1,9 +1,10 @@
 import Dexie, { type Table } from 'dexie'
-import type { Capture, Day, Goal, Habit, HabitLog, Milestone, Profile, Task } from './types'
+import type { Capture, Day, Goal, Habit, HabitLog, Milestone, Profile, Task, Tracker, TrackerEntry } from './types'
 
 /** Every table here is mirrored in Supabase with the same name and columns. */
 export const SYNCED_TABLES = [
   'profile', 'habits', 'habit_logs', 'tasks', 'goals', 'milestones', 'captures', 'days',
+  'trackers', 'tracker_entries',
 ] as const
 export type TableName = (typeof SYNCED_TABLES)[number]
 
@@ -16,6 +17,8 @@ class LifeDB extends Dexie {
   milestones!: Table<Milestone, string>
   captures!: Table<Capture, string>
   days!: Table<Day, string>
+  trackers!: Table<Tracker, string>
+  tracker_entries!: Table<TrackerEntry, string>
 
   constructor() {
     super('lifeos')
@@ -28,6 +31,10 @@ class LifeDB extends Dexie {
       milestones: 'id, _dirty, goal_id',
       captures: 'id, _dirty',
       days: 'id, _dirty',
+    })
+    this.version(2).stores({
+      trackers: 'id, _dirty, sort',
+      tracker_entries: 'id, _dirty, tracker_id, date',
     })
   }
 }

@@ -1,6 +1,7 @@
 import { db } from './db'
 import { todayISO } from './dates'
 import { uid } from './store'
+import { createFromTemplate, TEMPLATES } from './trackers'
 import { requestSync } from './sync'
 import type { Habit } from './types'
 
@@ -48,4 +49,11 @@ export async function ensureStarterData() {
       created_at: now, updated_at: now, deleted: false, _dirty: 1,
   })
   requestSync(100)
+}
+
+/** Water tracker pinned on Today, created once (rows deleted later stay deleted). */
+export async function ensureStarterTrackers(lang: string) {
+  if ((await db.trackers.count()) > 0) return
+  const water = TEMPLATES.find((x) => x.key === 'water')!
+  await createFromTemplate(water, lang, 0)
 }

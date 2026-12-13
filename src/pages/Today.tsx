@@ -9,7 +9,8 @@ import { Bar, Button, Card, CardHeader, cx, Empty, IconButton, Ring } from '@/co
 import { addTask } from '@/lib/actions'
 import { addDays, fmt, fmtTime, hijri, todayISO, weekDates } from '@/lib/dates'
 import { dayHabitStats, isDone, isScheduled, isVisible, logId } from '@/lib/habits'
-import { useCaptures, useDay, useHabits, useLogs, useProfile, useTasks, useTick } from '@/lib/hooks'
+import { useCaptures, useDay, useHabits, useLogs, useProfile, useTasks, useTick, useTrackerEntries, useTrackers } from '@/lib/hooks'
+import { TrackerCard } from './Trackers'
 import { useI18n, type Key } from '@/lib/i18n'
 import { nextPrayer, prayerTimes } from '@/lib/prayer'
 import { save } from '@/lib/store'
@@ -31,6 +32,8 @@ export default function Today() {
   const habits = useHabits()
   const tasks = useTasks()
   const captures = useCaptures().filter((c) => !c.processed)
+  const pinned = useTrackers().filter((x) => x.pinned && x.active)
+  const trackerEntries = useTrackerEntries(addDays(today, -7))
   const week = weekDates(date)
   const idx = useLogs(addDays(week[0], -400), addDays(week[6], 1))
   const day = useDay(date)
@@ -220,6 +223,9 @@ export default function Today() {
         </Card>
 
         <div className="space-y-4">
+          {pinned.map((tr) => (
+            <TrackerCard key={tr.id} tracker={tr} entries={trackerEntries} compact onOpen={() => nav('/trackers')} />
+          ))}
           <Card>
             <CardHeader title={t('prayerTimes')} sub={profile?.city ?? 'Ezzahra'} />
             <div className="grid grid-cols-3 gap-2">

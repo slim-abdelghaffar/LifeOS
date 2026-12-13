@@ -12,6 +12,7 @@ import Login from './pages/Login'
 import Settings from './pages/Settings'
 import Tasks from './pages/Tasks'
 import Today from './pages/Today'
+import Trackers from './pages/Trackers'
 import './index.css'
 
 applyTheme(localStorage.getItem('lifeos.theme') ?? 'light')
@@ -33,6 +34,7 @@ function Gate() {
         <Route path="calendar" element={<Calendar />} />
         <Route path="deen" element={<Deen />} />
         <Route path="habits" element={<Habits />} />
+        <Route path="trackers" element={<Trackers />} />
         <Route path="tasks" element={<Tasks />} />
         <Route path="goals" element={<Goals />} />
         <Route path="settings" element={<Settings />} />

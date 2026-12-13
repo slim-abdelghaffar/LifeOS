@@ -96,6 +96,29 @@ export interface Capture extends Base {
   processed: boolean
 }
 
+export interface Tracker extends Base {
+  name: string
+  icon?: string | null
+  color?: string | null
+  unit?: string | null
+  /** sum = entries add up over the day (water, steps); last = a measurement (weight, sleep) */
+  kind: 'sum' | 'last'
+  goal?: number | null
+  /** min = reach at least the goal; max = stay at or under it (screen time) */
+  goal_dir: 'min' | 'max'
+  step: number
+  pinned: boolean
+  active: boolean
+  sort: number
+}
+
+export interface TrackerEntry extends Base {
+  tracker_id: string
+  date: string
+  value: number
+  note?: string | null
+}
+
 export interface Day extends Base {
   intention?: string | null
   mood?: number | null

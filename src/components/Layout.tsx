@@ -1,4 +1,4 @@
-import { CalendarCheck, CalendarDays, CheckSquare, Cloud, CloudOff, LayoutGrid, Moon, MoonStar, Plus, Repeat, Settings, Sun, Target } from 'lucide-react'
+import { Activity, CalendarCheck, CalendarDays, CheckSquare, Cloud, CloudOff, LayoutGrid, Moon, MoonStar, Plus, Repeat, Settings, Sun, Target } from 'lucide-react'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useProfile, useSyncStatus } from '@/lib/hooks'
@@ -14,6 +14,7 @@ const NAV: NavItem[] = [
   { to: '/calendar', lk: 'calendar', icon: CalendarDays },
   { to: '/tasks', lk: 'tasks', icon: CheckSquare },
   { to: '/habits', lk: 'habits', icon: Repeat },
+  { to: '/trackers', lk: 'trackers', icon: Activity },
   { to: '/deen', lk: 'deen', icon: MoonStar },
   { to: '/goals', lk: 'goals', icon: Target },
   { to: '/settings', lk: 'settings', icon: Settings },

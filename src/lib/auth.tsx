@@ -1,6 +1,6 @@
 import type { Session } from '@supabase/supabase-js'
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
-import { ensureStarterData } from './seed'
+import { ensureStarterData, ensureStarterTrackers } from './seed'
 import { supabase, supabaseConfigured } from './supabase'
 import { clearLocal, getSyncStatus, setSyncUser, startAutoSync, syncNow } from './sync'
 
@@ -37,6 +37,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Starter data only once the server copy is known (avoids duplicates on a second device).
     if (getSyncStatus().state === 'idle') {
       await ensureStarterData()
+      await ensureStarterTrackers(localStorage.getItem('lifeos.lang') ?? 'ar')
       await syncNow()
     }
   }, [])

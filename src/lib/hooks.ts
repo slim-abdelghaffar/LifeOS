@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { db } from './db'
 import { indexLogs } from './habits'
 import { getSyncStatus, onSyncStatus } from './sync'
-import type { Goal, Habit, HabitLog, Milestone, Profile, Task } from './types'
+import type { Goal, Habit, HabitLog, Milestone, Profile, Task, Tracker, TrackerEntry } from './types'
 
 const live = <T extends { deleted?: boolean }>(rows: T[] | undefined) => (rows ?? []).filter((r) => !r.deleted)
 
@@ -21,6 +21,10 @@ export const useTasks = () => live(useLiveQuery(() => db.tasks.toArray(), [])) a
 export const useGoals = () => live(useLiveQuery(() => db.goals.toArray(), [])) as Goal[]
 export const useMilestones = () => live(useLiveQuery(() => db.milestones.toArray(), [])) as Milestone[]
 export const useCaptures = () => live(useLiveQuery(() => db.captures.toArray(), []))
+export const useTrackers = () =>
+  live(useLiveQuery(() => db.trackers.orderBy('sort').toArray(), [])) as Tracker[]
+export const useTrackerEntries = (from: string) =>
+  live(useLiveQuery(() => db.tracker_entries.where('date').aboveOrEqual(from).toArray(), [from])) as TrackerEntry[]
 export const useDay = (id: string) => useLiveQuery(() => db.days.get(id), [id])
 
 export function useSyncStatus() {
