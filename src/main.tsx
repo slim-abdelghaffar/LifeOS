@@ -14,6 +14,7 @@ import Tasks from './pages/Tasks'
 import Today from './pages/Today'
 import Trackers from './pages/Trackers'
 import './index.css'
+import { startPwa } from './pwa'
 
 applyTheme(localStorage.getItem('lifeos.theme') ?? 'light')
 
@@ -55,3 +56,5 @@ createRoot(document.getElementById('root')!).render(
     </I18nProvider>
   </StrictMode>,
 )
+
+startPwa()
