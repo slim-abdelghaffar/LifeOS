@@ -177,7 +177,9 @@ function TwoFactor() {
     const { data } = await supabase.auth.mfa.listFactors()
     setEnabled(!!data?.totp.some((f) => f.status === 'verified'))
   }
-  useEffect(() => void refresh(), [])
+  useEffect(() => {
+    void refresh()
+  }, [])
 
   const start = async () => {
     setErr('')

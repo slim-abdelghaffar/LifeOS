@@ -172,9 +172,13 @@ export default function Today() {
             title={t('schedule')}
             sub={fmt(date, lang, { weekday: 'long', day: 'numeric', month: 'short' })}
             right={
-              <IconButton className="bg-ink text-bg hover:bg-ink/90" onClick={() => quick('task')} aria-label={t('addTask')}>
+              <button
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-bg transition hover:opacity-90 active:scale-95"
+                onClick={() => quick('task')}
+                aria-label={t('addTask')}
+              >
                 <Plus size={16} />
-              </IconButton>
+              </button>
             }
           />
           {overdue.length > 0 && (

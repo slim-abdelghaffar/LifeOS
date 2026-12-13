@@ -113,7 +113,9 @@ export function TaskSheet({ task, onClose }: { task: Task | null; onClose: () =>
   const { t } = useI18n()
   const goals = useGoals().filter((g) => g.status === 'active')
   const [f, setF] = useState<Task | null>(task)
-  useEffect(() => setF(task), [task])
+  useEffect(() => {
+    setF(task)
+  }, [task])
   if (!f) return <Sheet open={false} onClose={onClose} title="">{null}</Sheet>
   const set = (p: Partial<Task>) => setF({ ...f, ...p })
 

@@ -36,8 +36,12 @@ export default function Layout() {
     if (profile?.locale && profile.locale !== lang) setLang(profile.locale)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [profile?.locale])
-  useEffect(() => applyTheme(profile?.theme), [profile?.theme])
-  useEffect(() => window.scrollTo(0, 0), [loc.pathname])
+  useEffect(() => {
+    applyTheme(profile?.theme)
+  }, [profile?.theme])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [loc.pathname])
 
   const switchLang = () => {
     const l = lang === 'ar' ? 'en' : 'ar'

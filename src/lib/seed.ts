@@ -1,6 +1,7 @@
 import { db } from './db'
 import { todayISO } from './dates'
-import { save, uid } from './store'
+import { uid } from './store'
+import { requestSync } from './sync'
 import type { Habit } from './types'
 
 type H = Partial<Habit> & Pick<Habit, 'name' | 'category' | 'icon'>
@@ -27,38 +28,24 @@ const STARTER: H[] = [
 
 export async function ensureStarterData() {
   if (await db.profile.get('me')) return
-  await save('profile', {
-    id: 'me',
-    display_name: 'IMRA',
-    locale: 'ar',
-    theme: 'light',
-    timezone: 'Africa/Tunis',
-    currency: 'TND',
-    city: 'Ezzahra',
-    lat: 36.7436,
-    lng: 10.3083,
-    prayer_offsets: {},
-  })
-  if ((await db.habits.count()) > 0) return
+  const now = new Date().toISOString()
   const start = todayISO()
-  let sort = 0
-  for (const h of STARTER) {
-    await save<Habit>('habits', {
-      id: uid(),
-      description: null,
-      color: null,
-      kind: 'check',
-      target: 1,
-      unit: null,
-      frequency: 'daily',
-      days: [],
-      weekly_target: 3,
-      reminder_time: null,
-      difficulty: 2,
-      start_date: start,
-      active: true,
-      sort: sort++,
-      ...h,
-    })
+  // Habits first (one atomic bulkPut), profile last: if the first load is interrupted,
+  // the next load finishes the job without creating a partial or duplicate list.
+  if ((await db.habits.count()) === 0) {
+      await db.habits.bulkPut(
+        STARTER.map((h, i): Habit => ({
+          id: uid(), description: null, color: null, kind: 'check', target: 1, unit: null,
+          frequency: 'daily', days: [], weekly_target: 3, reminder_time: null, difficulty: 2,
+          start_date: start, active: true, sort: i, ...h,
+          created_at: now, updated_at: now, deleted: false, _dirty: 1,
+        })),
+      )
   }
+  await db.profile.put({
+      id: 'me', display_name: 'IMRA', locale: 'ar', theme: 'light', timezone: 'Africa/Tunis',
+      currency: 'TND', city: 'Ezzahra', lat: 36.7436, lng: 10.3083, prayer_offsets: {},
+      created_at: now, updated_at: now, deleted: false, _dirty: 1,
+  })
+  requestSync(100)
 }

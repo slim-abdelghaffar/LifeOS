@@ -63,19 +63,22 @@
   to { opacity: 1; transform: none; }
 }
 
-html, body, #root { min-height: 100%; }
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: transparent;
-}
-:lang(ar) body, [lang='ar'] body { font-family: 'IBM Plex Sans Arabic', 'Inter Variable', system-ui, sans-serif; }
+/* Base styles live in the base layer so Tailwind utilities (e.g. text-bg) can override them. */
+@layer base {
+  html, body, #root { min-height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :lang(ar) body, [lang='ar'] body { font-family: 'IBM Plex Sans Arabic', 'Inter Variable', system-ui, sans-serif; }
 
-input, textarea, select, button { font: inherit; color: inherit; }
-input[type='date'], input[type='time'] { min-height: 2.75rem; }
-::selection { background: color-mix(in oklab, var(--accent) 30%, transparent); }
+  input, textarea, select, button { font: inherit; color: inherit; }
+  input[type='date'], input[type='time'] { min-height: 2.75rem; }
+  ::selection { background: color-mix(in oklab, var(--accent) 30%, transparent); }
+}
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
